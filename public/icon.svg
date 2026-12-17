@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f766e"/>
-  <rect x="136" y="104" width="240" height="304" rx="28" fill="#ffffff"/>
-  <rect x="176" y="160" width="160" height="20" rx="10" fill="#99f6e4"/>
-  <rect x="176" y="208" width="120" height="20" rx="10" fill="#99f6e4"/>
-  <path d="M184 300 l44 44 l100 -100" fill="none" stroke="#0f766e" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#262626"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef4444"/>
+      <stop offset="1" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="136" y="104" width="240" height="304" rx="28" fill="#fafafa"/>
+  <rect x="176" y="160" width="160" height="20" rx="10" fill="#d4d4d4"/>
+  <rect x="176" y="208" width="120" height="20" rx="10" fill="#d4d4d4"/>
+  <path d="M184 300 l44 44 l100 -100" fill="none" stroke="url(#red)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -48,14 +48,16 @@ export function LoginPage() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-8 px-6 py-10">
       <header className="text-center">
-        <img src="/icon.svg" alt="" className="mx-auto h-20 w-20" />
-        <h1 className="mt-4 text-3xl font-bold text-slate-900">จดดี</h1>
-        <p className="mt-2 text-slate-600">จดรายรับรายจ่ายง่าย ๆ รู้ว่าเงินไปไหนทุกเดือน</p>
+        <img src="/icon.svg" alt="" className="mx-auto h-24 w-24 rounded-[1.6rem] shadow-2xl shadow-red-900/60" />
+        <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white">
+          จด<span className="text-red-500">ดี</span>
+        </h1>
+        <p className="mt-2 text-neutral-400">จดรายรับรายจ่ายง่าย ๆ รู้ว่าเงินไปไหนทุกเดือน</p>
       </header>
 
       {auth.demo ? (
         <section className="card space-y-4">
-          <p className="text-slate-700">
+          <p className="text-neutral-300">
             แอปนี้ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์ คุณใช้งานใน <b>โหมดทดลอง</b> ได้ ข้อมูลจะเก็บไว้ในเครื่องนี้เท่านั้น
           </p>
           <button type="button" className="btn-primary w-full" onClick={auth.startDemo}>
@@ -81,12 +83,12 @@ export function LoginPage() {
           <button type="submit" className="btn-primary w-full" disabled={busy}>
             {busy ? 'กำลังส่งรหัส...' : 'รับรหัสเข้าสู่ระบบทางอีเมล'}
           </button>
-          <p className="text-center text-sm text-slate-500">ไม่ต้องจำรหัสผ่าน เราจะส่งรหัสใช้ครั้งเดียวให้ทางอีเมล</p>
+          <p className="text-center text-sm text-neutral-400">ไม่ต้องจำรหัสผ่าน เราจะส่งรหัสใช้ครั้งเดียวให้ทางอีเมล</p>
         </form>
       ) : (
         <form onSubmit={onVerify} className="card space-y-4" noValidate>
           {info && (
-            <p role="status" className="rounded-xl bg-teal-50 px-4 py-3 text-sm text-teal-900">
+            <p role="status" className="rounded-xl bg-red-950/40 px-4 py-3 text-sm text-red-100">
               {info}
             </p>
           )}
@@ -120,9 +122,9 @@ export function LoginPage() {
         </form>
       )}
 
-      <p className="text-center text-sm text-slate-500">
+      <p className="text-center text-sm text-neutral-400">
         การใช้งานถือว่ายอมรับ{' '}
-        <Link to="/privacy" className="text-teal-700 underline">
+        <Link to="/privacy" className="text-red-500 underline">
           นโยบายความเป็นส่วนตัว
         </Link>
       </p>

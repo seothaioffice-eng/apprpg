@@ -17,7 +17,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4">
         {msg && (
-          <div className="rounded-full bg-slate-900 px-5 py-3 text-white shadow-lg">
+          <div className="rounded-full border border-white/10 bg-neutral-100 px-5 py-3 font-medium text-neutral-950 shadow-2xl shadow-black/60">
             <span aria-hidden>✅ </span>
             {msg}
           </div>

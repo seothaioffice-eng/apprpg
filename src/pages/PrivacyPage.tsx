@@ -4,12 +4,12 @@ import { SUPPORT_EMAIL } from '../lib/config';
 /** ร่างนโยบายความเป็นส่วนตัว เจ้าของแอปต้องตรวจทานและแก้ให้ตรงกับการดำเนินงานจริงก่อนเผยแพร่ */
 export function PrivacyPage() {
   return (
-    <article className="prose-th mx-auto max-w-2xl space-y-4 px-5 py-8 text-slate-700">
-      <Link to="/" className="text-teal-700 underline">
+    <article className="prose-th mx-auto max-w-2xl space-y-4 px-5 py-8 text-neutral-300">
+      <Link to="/" className="text-red-500 underline">
         ‹ กลับ
       </Link>
-      <h1 className="text-2xl font-bold text-slate-900">นโยบายความเป็นส่วนตัวของแอป “จดดี”</h1>
-      <p className="text-sm text-slate-500">ปรับปรุงล่าสุด: 17 ธันวาคม 2569</p>
+      <h1 className="text-2xl font-bold text-white">นโยบายความเป็นส่วนตัวของแอป “จดดี”</h1>
+      <p className="text-sm text-neutral-400">ปรับปรุงล่าสุด: 17 ธันวาคม 2569</p>
 
       <h2>1. ข้อมูลที่เราเก็บ</h2>
       <ul>
@@ -32,7 +32,7 @@ export function PrivacyPage() {
         <li>ดาวน์โหลดข้อมูลของคุณได้จากเมนู ตั้งค่า &gt; ส่งออกข้อมูลเป็นไฟล์ CSV</li>
         <li>ลบบัญชีและข้อมูลทั้งหมดได้ทันทีจากเมนู ตั้งค่า &gt; ลบบัญชี</li>
         <li>
-          หรือขอลบผ่านเว็บได้ที่ <Link to="/delete-account" className="text-teal-700 underline">หน้าขอลบบัญชี</Link>
+          หรือขอลบผ่านเว็บได้ที่ <Link to="/delete-account" className="text-red-500 underline">หน้าขอลบบัญชี</Link>
         </li>
       </ul>
 
@@ -41,7 +41,7 @@ export function PrivacyPage() {
 
       <h2>6. ติดต่อเรา</h2>
       <p>
-        อีเมล: <a href={`mailto:${SUPPORT_EMAIL}`} className="text-teal-700 underline">{SUPPORT_EMAIL}</a>
+        อีเมล: <a href={`mailto:${SUPPORT_EMAIL}`} className="text-red-500 underline">{SUPPORT_EMAIL}</a>
       </p>
     </article>
   );

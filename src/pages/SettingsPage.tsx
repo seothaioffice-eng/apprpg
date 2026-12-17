@@ -56,16 +56,16 @@ export function SettingsPage() {
       <h1 className="text-xl font-bold">ตั้งค่า</h1>
 
       <section className="card">
-        <p className="text-sm text-slate-500">บัญชี</p>
+        <p className="text-sm text-neutral-400">บัญชี</p>
         <p className="mt-1 font-medium">{auth.demo ? 'โหมดทดลอง (เก็บในเครื่องนี้)' : auth.email}</p>
       </section>
 
       <InlineError message={error} />
 
-      <section className="card divide-y divide-slate-100 p-0">
+      <section className="card divide-y divide-neutral-800 p-0">
         <button type="button" className="row" onClick={exportCsv} disabled={!!busy}>
           <span>📤 ส่งออกข้อมูลเป็นไฟล์ CSV</span>
-          {busy === 'export' && <span className="text-sm text-slate-500">กำลังเตรียม...</span>}
+          {busy === 'export' && <span className="text-sm text-neutral-400">กำลังเตรียม...</span>}
         </button>
         <Link to="/privacy" className="row">
           🔒 นโยบายความเป็นส่วนตัว
@@ -83,9 +83,9 @@ export function SettingsPage() {
         </button>
       </section>
 
-      <section className="card border border-red-200">
-        <h2 className="font-semibold text-red-800">ลบบัญชีและข้อมูลทั้งหมด</h2>
-        <p className="mt-1 text-sm text-slate-600">
+      <section className="card border border-red-900/60">
+        <h2 className="font-semibold text-red-300">ลบบัญชีและข้อมูลทั้งหมด</h2>
+        <p className="mt-1 text-sm text-neutral-400">
           ระบบจะลบบัญชีและรายการทั้งหมดของคุณออกจากเซิร์ฟเวอร์ทันที และกู้คืนไม่ได้ แนะนำให้ส่งออกข้อมูลเก็บไว้ก่อน
         </p>
         {!showDelete ? (
@@ -122,7 +122,7 @@ export function SettingsPage() {
         )}
       </section>
 
-      <p className="text-center text-xs text-slate-400">จดดี เวอร์ชัน {__APP_VERSION__}</p>
+      <p className="text-center text-xs text-neutral-500">จดดี เวอร์ชัน {__APP_VERSION__}</p>
     </div>
   );
 }

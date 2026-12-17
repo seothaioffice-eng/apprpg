@@ -86,7 +86,7 @@ function TxForm({ existing }: { existing: Transaction | null }) {
         <h1 className="text-xl font-bold">{existing ? 'แก้ไขรายการ' : 'จดรายการใหม่'}</h1>
       </header>
 
-      <div role="radiogroup" aria-label="ประเภท" className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-200 p-1">
+      <div role="radiogroup" aria-label="ประเภท" className="grid grid-cols-2 gap-1 rounded-2xl border border-white/5 bg-neutral-900 p-1">
         {(['expense', 'income'] as const).map((t) => (
           <button
             key={t}
@@ -94,8 +94,8 @@ function TxForm({ existing }: { existing: Transaction | null }) {
             role="radio"
             aria-checked={type === t}
             onClick={() => setType(t)}
-            className={`min-h-11 rounded-xl font-semibold ${
-              type === t ? (t === 'expense' ? 'bg-white text-rose-700 shadow' : 'bg-white text-emerald-700 shadow') : 'text-slate-600'
+            className={`min-h-11 rounded-xl font-semibold transition ${
+              type === t ? (t === 'expense' ? 'bg-gradient-to-b from-red-500 to-red-700 text-white shadow-lg shadow-red-900/40' : 'bg-neutral-100 text-neutral-950 shadow') : 'text-neutral-400'
             }`}
           >
             {t === 'expense' ? 'รายจ่าย' : 'รายรับ'}
@@ -107,7 +107,7 @@ function TxForm({ existing }: { existing: Transaction | null }) {
         <span className="label">จำนวนเงิน (บาท)</span>
         <input
           inputMode="decimal"
-          className="input text-3xl font-bold"
+          className="input min-h-16 text-4xl font-extrabold tracking-tight"
           placeholder="0"
           value={amount}
           onChange={(e) => setAmount(e.target.value.replace(/[^\d.,]/g, ''))}
@@ -124,8 +124,8 @@ function TxForm({ existing }: { existing: Transaction | null }) {
               type="button"
               aria-pressed={category === c.id}
               onClick={() => setCategory(c.id)}
-              className={`flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl border p-2 text-center text-xs ${
-                category === c.id ? 'border-teal-600 bg-teal-50 font-semibold text-teal-900' : 'border-slate-200 bg-white text-slate-700'
+              className={`flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl border p-2 text-center text-xs transition ${
+                category === c.id ? 'border-red-500 bg-red-950/50 font-semibold text-white ring-2 ring-red-500/30' : 'border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700'
               }`}
             >
               <span aria-hidden className="text-2xl">
@@ -161,8 +161,8 @@ function TxForm({ existing }: { existing: Transaction | null }) {
 
       {existing &&
         (confirmDelete ? (
-          <div className="space-y-2 rounded-2xl bg-red-50 p-4">
-            <p className="text-red-800">ลบรายการนี้ใช่ไหม? ลบแล้วกู้คืนไม่ได้</p>
+          <div className="space-y-2 rounded-2xl bg-red-950/50 p-4">
+            <p className="text-red-300">ลบรายการนี้ใช่ไหม? ลบแล้วกู้คืนไม่ได้</p>
             <div className="flex gap-2">
               <button type="button" className="btn-danger flex-1" onClick={onDelete} disabled={busy}>
                 ยืนยันลบ
@@ -173,7 +173,7 @@ function TxForm({ existing }: { existing: Transaction | null }) {
             </div>
           </div>
         ) : (
-          <button type="button" className="btn-ghost w-full text-red-700" onClick={() => setConfirmDelete(true)}>
+          <button type="button" className="btn-ghost w-full text-red-400" onClick={() => setConfirmDelete(true)}>
             ลบรายการนี้
           </button>
         ))}

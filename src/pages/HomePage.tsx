@@ -21,7 +21,7 @@ export function HomePage() {
         <button type="button" className="icon-btn" aria-label="เดือนก่อนหน้า" onClick={() => setMonth(shiftMonth(month, -1))}>
           ‹
         </button>
-        <h1 className="text-xl font-bold text-slate-900" aria-live="polite">
+        <h1 className="text-xl font-bold text-white" aria-live="polite">
           {formatMonthThai(month)}
         </h1>
         <button
@@ -37,7 +37,7 @@ export function HomePage() {
 
       {state.status === 'loading' && (
         <>
-          <div className="h-36 animate-pulse rounded-3xl bg-slate-200 motion-reduce:animate-none" />
+          <div className="h-36 animate-pulse rounded-3xl bg-neutral-800 motion-reduce:animate-none" />
           <SkeletonList />
         </>
       )}
@@ -58,16 +58,21 @@ function MonthView({ txs, isCurrent }: { txs: import('../data/types').Transactio
 
   return (
     <>
-      <section aria-label="สรุปเดือนนี้" className="rounded-3xl bg-teal-700 p-5 text-white shadow-md">
-        <p className="text-sm text-teal-100">คงเหลือ</p>
-        <p className="mt-1 text-3xl font-bold">{formatSatang(s.balance)}</p>
-        <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-2xl bg-white/10 p-3">
-            <p className="text-teal-100">รายรับ</p>
+      <section
+        aria-label="สรุปเดือนนี้"
+        className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-red-600 via-red-800 to-neutral-950 p-6 text-white shadow-2xl shadow-red-950/50 ring-1 ring-red-500/30"
+      >
+        <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-red-400/20 blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-black/40 blur-2xl" />
+        <p className="relative text-sm font-medium tracking-wide text-red-100/90">คงเหลือเดือนนี้</p>
+        <p className="relative mt-1 text-4xl font-extrabold tracking-tight">{formatSatang(s.balance)}</p>
+        <div className="relative mt-5 grid grid-cols-2 gap-3 text-sm">
+          <div className="rounded-2xl bg-black/30 p-3 backdrop-blur-sm ring-1 ring-white/10">
+            <p className="text-red-100/80">▲ รายรับ</p>
             <p className="mt-1 text-lg font-semibold">+{formatSatang(s.income)}</p>
           </div>
-          <div className="rounded-2xl bg-white/10 p-3">
-            <p className="text-teal-100">รายจ่าย</p>
+          <div className="rounded-2xl bg-black/30 p-3 backdrop-blur-sm ring-1 ring-white/10">
+            <p className="text-red-100/80">▼ รายจ่าย</p>
             <p className="mt-1 text-lg font-semibold">-{formatSatang(s.expense)}</p>
           </div>
         </div>
@@ -75,7 +80,7 @@ function MonthView({ txs, isCurrent }: { txs: import('../data/types').Transactio
 
       {top.length > 0 && (
         <section aria-labelledby="top-cat" className="card">
-          <h2 id="top-cat" className="mb-3 font-semibold text-slate-800">
+          <h2 id="top-cat" className="mb-3 font-semibold text-neutral-100">
             ใช้จ่ายมากที่สุด
           </h2>
           <ul className="space-y-3">
@@ -90,11 +95,11 @@ function MonthView({ txs, isCurrent }: { txs: import('../data/types').Transactio
                       {cat.label}
                     </span>
                     <span className="font-medium">
-                      {formatSatang(c.total)} <span className="text-slate-500">({pct}%)</span>
+                      {formatSatang(c.total)} <span className="text-neutral-400">({pct}%)</span>
                     </span>
                   </div>
-                  <div className="mt-1 h-2 rounded-full bg-slate-100" aria-hidden>
-                    <div className="h-2 rounded-full bg-teal-600" style={{ width: `${pct}%` }} />
+                  <div className="mt-1.5 h-2 rounded-full bg-neutral-800" aria-hidden>
+                    <div className="h-2 rounded-full bg-gradient-to-r from-red-700 to-red-500" style={{ width: `${pct}%` }} />
                   </div>
                 </li>
               );
@@ -118,21 +123,21 @@ function MonthView({ txs, isCurrent }: { txs: import('../data/types').Transactio
         <section aria-label="รายการ" className="space-y-4">
           {days.map((d) => (
             <div key={d.date}>
-              <h3 className="mb-2 text-sm font-semibold text-slate-500">{formatDayThai(d.date)}</h3>
-              <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl bg-white shadow-sm">
+              <h3 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-neutral-500">{formatDayThai(d.date)}</h3>
+              <ul className="divide-y divide-neutral-800/80 overflow-hidden rounded-3xl border border-white/5 bg-neutral-900/80">
                 {d.items.map((t) => {
                   const cat = findCategory(t.category);
                   return (
                     <li key={t.id}>
-                      <Link to={`/edit/${t.id}`} className="flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-slate-50">
-                        <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-xl">
+                      <Link to={`/edit/${t.id}`} className="flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-neutral-800">
+                        <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-2xl bg-neutral-800 text-xl ring-1 ring-white/5">
                           {cat.emoji}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate font-medium text-slate-800">{cat.label}</span>
-                          {t.note && <span className="block truncate text-sm text-slate-500">{t.note}</span>}
+                          <span className="block truncate font-medium text-neutral-100">{cat.label}</span>
+                          {t.note && <span className="block truncate text-sm text-neutral-400">{t.note}</span>}
                         </span>
-                        <span className={`font-semibold ${t.type === 'income' ? 'text-emerald-700' : 'text-slate-900'}`}>
+                        <span className={`font-semibold ${t.type === 'income' ? 'text-emerald-400' : 'text-red-400'}`}>
                           <span className="sr-only">{t.type === 'income' ? 'รายรับ' : 'รายจ่าย'} </span>
                           {t.type === 'income' ? '+' : '-'}
                           {formatSatang(t.amountSatang)}
