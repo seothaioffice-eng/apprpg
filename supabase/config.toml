@@ -1,0 +1,18 @@
+# ค่าตั้งต้นสำหรับ Supabase CLI (รัน `npx supabase start` เพื่อใช้ฐานข้อมูลบนเครื่อง)
+project_id = "jotdee"
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["https://localhost", "capacitor://localhost"]
+
+[auth.email]
+enable_signup = true
+otp_length = 6
+otp_expiry = 600
+
+[auth.email.template.magic_link]
+subject = "รหัสเข้าสู่ระบบจดดี"
+content_path = "./supabase/templates/otp.html"
+
+[functions.delete-account]
+verify_jwt = true

@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Noto Sans Thai', 'Sarabun', 'Leelawadee UI', 'Thonburi', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-base leading-relaxed text-slate-900 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-600;
+  }
+  button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl bg-white p-4 shadow-sm;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+  .input {
+    @apply min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-slate-900 placeholder:text-slate-400 focus:border-teal-600;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center rounded-xl bg-teal-700 px-5 font-semibold text-white hover:bg-teal-800;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 font-semibold text-slate-800 hover:bg-slate-50;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-12 items-center justify-center rounded-xl px-5 font-medium text-slate-600 hover:bg-slate-100;
+  }
+  .btn-danger {
+    @apply inline-flex min-h-12 items-center justify-center rounded-xl bg-red-700 px-5 font-semibold text-white hover:bg-red-800;
+  }
+  .icon-btn {
+    @apply flex h-11 w-11 items-center justify-center rounded-full bg-white text-2xl text-slate-700 shadow-sm;
+  }
+  .row {
+    @apply flex min-h-14 w-full items-center justify-between px-4 text-left hover:bg-slate-50;
+  }
+  .prose-th h2 {
+    @apply pt-2 text-lg font-semibold text-slate-900;
+  }
+  .prose-th ul {
+    @apply list-disc space-y-1 pl-5;
+  }
+}
