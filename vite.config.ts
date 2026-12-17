@@ -29,7 +29,9 @@ export default defineConfig({
       },
       workbox: {
         // แคชเฉพาะไฟล์ของแอป ไม่แคชข้อมูลส่วนตัวจาก API
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png}'],
+        // ฟอนต์แคชเมื่อถูกใช้งานจริง (ไม่โหลดล่วงหน้าทุกภาษา)
+        runtimeCaching: [{ urlPattern: /\.woff2$/, handler: 'CacheFirst', options: { cacheName: 'fonts' } }],
         navigateFallbackDenylist: [/^\/functions\//],
       },
     }),

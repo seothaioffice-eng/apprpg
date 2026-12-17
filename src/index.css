@@ -1,7 +1,11 @@
 @import 'tailwindcss';
+/* ฟอนต์เก็บในแอปเอง ไม่โหลดจาก Google Fonts (เร็วกว่า ใช้ออฟไลน์ได้ และไม่ส่งข้อมูลผู้ใช้ออกไป) */
+@import '@fontsource-variable/roboto';
+@import '@fontsource-variable/noto-sans-thai';
 
 @theme {
-  --font-sans: 'Noto Sans Thai', 'Sarabun', 'Leelawadee UI', 'Thonburi', system-ui, sans-serif;
+  /* Roboto สำหรับตัวอักษรอังกฤษและตัวเลข, Noto Sans Thai สำหรับภาษาไทย (Roboto ไม่มีอักษรไทย) */
+  --font-sans: 'Roboto Variable', 'Roboto', 'Noto Sans Thai Variable', 'Noto Sans Thai', system-ui, sans-serif;
 }
 
 @layer base {
